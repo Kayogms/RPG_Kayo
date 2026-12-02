@@ -169,19 +169,21 @@ Os demais casos-limite (vértice isolado, arestas paralelas, autolaços, $n=1$) 
 
 ---
 
-## 6. Evidência de `Accepted` (a preencher após a submissão)
+## 6. Evidência de `Accepted`
 
-Submeter `src/main_submissao.py` na plataforma do problema (linguagem **Python 3**).
+Submissão de `src/main_submissao.py` na plataforma do problema:
 
 * **Problema:** CSES 1671 — Shortest Routes I
-* **Submissor:** `Kayo Gomes`
-* **Linguagem:** `Python 3`
-* **Data / Hora:** `<dd/mm/aaaa - hh:mm>`
-* **Tempo de CPU:** `<x.xx s>` (limite: 1.00 s)
-* **Casos de teste aprovados:** `<n / n>`
-* **Veredito:** `ACCEPTED`
+* **Submissor:** `Kayo_gms`
+* **Linguagem:** `Python 3 (PyPy3)`
+* **Data / Hora:** `02/12/2026 04:14:36 (+0200)`
+* **Tempo de CPU:** no máximo `0.42 s` entre os testes (limite: 1.00 s)
+* **Casos de teste aprovados:** `24 / 24`
+* **Veredito:** `ACCEPTED` ✅
 
 Evidência arquivada em `evidencias/accepted.png`.
+
+![Evidência do Accepted no CSES](evidencias/Evidencia1.png)
 
 ---
 
