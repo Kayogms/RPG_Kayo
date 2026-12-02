@@ -1,9 +1,37 @@
-import heapq
-import sys
+def heap_push(h, item):
+    h.append(item)
+    i = len(h) - 1
+    while i > 0:
+        p = (i - 1) >> 1
+        if h[p] <= item:
+            break
+        h[i] = h[p]
+        i = p
+    h[i] = item
 
 
-def main() -> None:
-    data = sys.stdin.buffer.read().split()
+def heap_pop(h):
+    top = h[0]
+    last = h.pop()
+    n = len(h)
+    if n:
+        i = 0
+        while True:
+            c = 2 * i + 1
+            if c >= n:
+                break
+            if c + 1 < n and h[c + 1] < h[c]:
+                c += 1
+            if h[c] >= last:
+                break
+            h[i] = h[c]
+            i = c
+        h[i] = last
+    return top
+
+
+def main():
+    data = open(0).read().split()
     if not data:
         return
 
@@ -13,26 +41,28 @@ def main() -> None:
     adj = [[] for _ in range(n + 1)]
     idx = 2
     for _ in range(m):
-        adj[int(data[idx])].append((int(data[idx + 1]), int(data[idx + 2])))
+        a = int(data[idx])
+        b = int(data[idx + 1])
+        c = int(data[idx + 2])
+        adj[a].append((b, c))
         idx += 3
 
-    INF = 10**18
+    INF = 1 << 62
     dist = [INF] * (n + 1)
     dist[1] = 0
     pq = [(0, 1)]
 
     while pq:
-        d, u = heapq.heappop(pq)
+        d, u = heap_pop(pq)
         if d > dist[u]:
             continue
         for v, w in adj[u]:
             nd = d + w
             if nd < dist[v]:
                 dist[v] = nd
-                heapq.heappush(pq, (nd, v))
+                heap_push(pq, (nd, v))
 
-    sys.stdout.write(" ".join(map(str, dist[1:])) + "\n")
+    print(" ".join(map(str, dist[1:])))
 
 
-if __name__ == "__main__":
-    main()
+main()
